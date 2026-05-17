@@ -7,9 +7,11 @@
   --color-cyan: #00F0FF;
   --color-magenta: #FF2E9A;
   --color-silver: #E8F1FF;
+  --color-firebase: #FF9100;
   
   --color-cyan-glow: rgba(0, 240, 255, 0.45);
   --color-magenta-glow: rgba(255, 46, 154, 0.45);
+  --color-firebase-glow: rgba(255, 145, 0, 0.45);
   --color-glass-bg: rgba(3, 3, 3, 0.85);
   --color-glass-border: rgba(232, 241, 255, 0.08);
 
@@ -309,6 +311,12 @@ body {
   border-color: rgba(255, 46, 154, 0.3);
   color: var(--color-magenta);
   box-shadow: 0 0 10px rgba(255, 46, 154, 0.05);
+}
+
+.security-status-badge.firebase-mode {
+  border-color: rgba(255, 145, 0, 0.35);
+  color: var(--color-firebase);
+  box-shadow: 0 0 10px rgba(255, 145, 0, 0.08);
 }
 
 .pulse-dot {

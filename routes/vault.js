@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const auth = require('../middleware/auth');
-const { getIsSandbox, sandboxDb } = require('../config/db');
+const { getIsSandbox, getDbMode, sandboxDb } = require('../config/db');
 const Log = require('../models/Log');
 const { createLog } = require('./auth');
 
@@ -17,6 +17,14 @@ router.get('/metrics', async (req, res) => {
   const cpuLoad = (12.4 + Math.random() * 8.5).toFixed(1);
   const memoryUsage = (44.2 + Math.random() * 2.1).toFixed(1);
   
+  let databaseStatus = 'SANDBOX_ISOLATED';
+  const mode = getDbMode();
+  if (mode === 'firebase') {
+    databaseStatus = 'FIREBASE_CONNECTED';
+  } else if (mode === 'mongodb') {
+    databaseStatus = 'ATLAS_SYNC_CONNECTED';
+  }
+  
   res.json({
     success: true,
     metrics: {
@@ -24,7 +32,7 @@ router.get('/metrics', async (req, res) => {
       memoryUsage: `${memoryUsage}%`,
       blockedThreats: mockBlockedThreats,
       activeNodes: mockActiveEncryptedNodes,
-      databaseStatus: getIsSandbox() ? 'SANDBOX_ISOLATED' : 'ATLAS_SYNC_CONNECTED',
+      databaseStatus,
       quantumEntropy: (Math.random() * 1000).toFixed(4),
       timeSync: new Date().toISOString()
     }

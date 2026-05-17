@@ -1,6 +1,8 @@
 const mongoose = require('mongoose');
 
-let isSandbox = true;
+// Available modes: 'mongodb', 'firebase', 'sandbox'
+let dbMode = 'sandbox';
+
 let sandboxDb = {
   users: [],
   logs: []
@@ -31,30 +33,48 @@ sandboxDb.logs.push({
 });
 
 async function connectDB() {
-  const uri = process.env.MONGODB_URI;
-  if (!uri) {
-    console.log('\x1b[33m%s\x1b[0m', '⚠️  [DATABASE] No MONGODB_URI detected. Activating Sandbox In-Memory Cryptographic Database.');
-    isSandbox = true;
-    return;
+  const firebaseUri = process.env.FIREBASE_DB_URL;
+  const mongoUri = process.env.MONGODB_URI;
+
+  // 1. Check if Firebase is configured
+  if (firebaseUri) {
+    try {
+      // Validate that the Firebase endpoint is reachable by sending a lightweight probe
+      const res = await fetch(`${firebaseUri.replace(/\/$/, '')}/.json`, { method: 'GET' });
+      if (res.ok) {
+        dbMode = 'firebase';
+        console.log('\x1b[32m%s\x1b[0m', '✅  [DATABASE] Firebase Realtime Cloud Core Synced. High-speed encrypted tunnels online.');
+        return;
+      }
+    } catch (error) {
+      console.log('\x1b[31m%s\x1b[0m', `❌  [DATABASE] Firebase validation connection failed: ${error.message}`);
+    }
   }
 
-  try {
-    mongoose.set('strictQuery', true);
-    await mongoose.connect(uri, {
-      connectTimeoutMS: 3000,
-      socketTimeoutMS: 3000,
-    });
-    isSandbox = false;
-    console.log('\x1b[32m%s\x1b[0m', '✅  [DATABASE] Secure MongoDB Node Connected. Real-time encryption pipelines active.');
-  } catch (error) {
-    console.log('\x1b[31m%s\x1b[0m', `❌  [DATABASE] Connection failed: ${error.message}`);
-    console.log('\x1b[33m%s\x1b[0m', '⚠️  [DATABASE] Defaulting to Sandbox In-Memory Cryptographic Database.');
-    isSandbox = true;
+  // 2. Fallback to MongoDB if configured
+  if (mongoUri) {
+    try {
+      mongoose.set('strictQuery', true);
+      await mongoose.connect(mongoUri, {
+        connectTimeoutMS: 3000,
+        socketTimeoutMS: 3000,
+      });
+      dbMode = 'mongodb';
+      console.log('\x1b[32m%s\x1b[0m', '✅  [DATABASE] Secure MongoDB Node Connected. Real-time encryption pipelines active.');
+      return;
+    } catch (error) {
+      console.log('\x1b[31m%s\x1b[0m', `❌  [DATABASE] MongoDB connection failed: ${error.message}`);
+    }
   }
+
+  // 3. Fallback to Sandbox Mode
+  dbMode = 'sandbox';
+  console.log('\x1b[33m%s\x1b[0m', '⚠️  [DATABASE] No remote database links active. Defaulted to local in-memory Sandbox Mode.');
 }
 
 module.exports = {
   connectDB,
-  getIsSandbox: () => isSandbox,
+  getDbMode: () => dbMode,
+  getIsSandbox: () => dbMode === 'sandbox',
   sandboxDb
 };

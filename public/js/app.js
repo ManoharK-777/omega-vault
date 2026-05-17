@@ -458,9 +458,12 @@ async function fetchSystemMetrics() {
       const dbBadge = document.getElementById('global-db-status');
       const dbText = document.getElementById('db-status-text');
 
-      if (m.databaseStatus === 'SANDBOX_ISOLATED') {
+      if (m.databaseStatus === 'FIREBASE_CONNECTED') {
+        dbBadge.className = 'security-status-badge firebase-mode';
+        dbText.textContent = 'SECURE FIREBASE CLOUD DATABASE SYNCED';
+      } else if (m.databaseStatus === 'SANDBOX_ISOLATED') {
         dbBadge.className = 'security-status-badge sandbox-mode';
-        dbText.textContent = 'SANDBOX PROTOCOL ACTIVE (MONGODB MOCK)';
+        dbText.textContent = 'SANDBOX PROTOCOL ACTIVE (LOCAL MOCK)';
       } else {
         dbBadge.className = 'security-status-badge online-mode';
         dbText.textContent = 'SECURE QUANTUM ATLAS NODES LINKED';
