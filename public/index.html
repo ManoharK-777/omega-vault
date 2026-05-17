@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OMEGA VAULT // Quantum Identity & Database Infrastructure</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;600;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Futuristic Background Elements -->
+  <canvas id="neural-grid-canvas"></canvas>
+  <div class="cyber-scanlines"></div>
+  <div class="holographic-overlay"></div>
+  <div class="moving-glow"></div>
+
+  <!-- Cinematic Security Boot Preloader -->
+  <div id="boot-preloader" class="boot-preloader">
+    <div class="boot-terminal">
+      <div class="boot-logo">OMEGA VAULT</div>
+      <div class="boot-scan-beam"></div>
+      <div class="boot-text-container" id="boot-logs-feed">
+        <p class="boot-log">[INIT] OMEGA Quantum Cryptographic Core loading...</p>
+      </div>
+      <div class="boot-progress-bar">
+        <div class="boot-progress-fill" id="boot-progress"></div>
+      </div>
+      <div class="boot-status-row">
+        <span>INTEGRITY: SECURE</span>
+        <span id="boot-percentage">00%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main System Container -->
+  <main class="system-container hidden" id="main-container">
+    
+    <!-- HEADER / HERO SECTION -->
+    <header class="system-header">
+      <div class="header-logo-group">
+        <h1 class="hero-title" id="vault-title" data-text="OMEGA VAULT">OMEGA VAULT</h1>
+        <p class="hero-subtitle">Next-generation quantum identity infrastructure.</p>
+      </div>
+      <div class="security-status-badge offline-mode" id="global-db-status">
+        <span class="pulse-dot"></span>
+        <span id="db-status-text">INITIALIZING QUANTUM ENCRYPTORS...</span>
+      </div>
+    </header>
+
+    <!-- MAIN TWO-COLUMN SPLIT GRID -->
+    <div class="dashboard-grid">
+      
+      <!-- LEFT COLUMN: AUTHENTICATION SYSTEMS & SCANNERS -->
+      <section class="auth-card glass-panel" id="auth-panel-container">
+        
+        <!-- Toggle Tabs -->
+        <div class="auth-tabs">
+          <button class="tab-btn active" id="btn-tab-login">
+            <span class="btn-glitch-text">DECRYPT ACCESS</span>
+          </button>
+          <button class="tab-btn" id="btn-tab-register">
+            <span class="btn-glitch-text">INITIALIZE PROFILE</span>
+          </button>
+        </div>
+
+        <div class="tab-content-container">
+          
+          <!-- LOGIN VIEW -->
+          <div id="login-form-view" class="auth-form-view active">
+            <h2 class="section-title">SECURITY SIGN-IN PROTOCOL</h2>
+            <p class="section-desc">Establish session authorization using secure cryptographic credentials.</p>
+            
+            <form id="login-form">
+              <div class="input-group">
+                <label for="login-identity">OPERATOR IDENTIFIER</label>
+                <div class="input-wrapper">
+                  <input type="text" id="login-identity" placeholder="Enter Username or Email" required autocomplete="username">
+                  <span class="input-decor"></span>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label for="login-password">SECURE CRITICAL PASSWORD</label>
+                <div class="input-wrapper">
+                  <input type="password" id="login-password" placeholder="••••••••••••••" required autocomplete="current-password">
+                  <span class="input-decor"></span>
+                </div>
+              </div>
+
+              <!-- Biometric Trigger Login -->
+              <div class="biometric-trigger-container">
+                <label>BIOMETRIC AUTHENTICATION KEY</label>
+                <div class="scanner-status" id="login-scanner-status">SCANNER OFFLINE - COMPUTE MANDATORY SCAN</div>
+                <button type="button" class="scan-trigger-btn cyan-btn" id="login-scan-btn">
+                  TRIGGER IDENTITY SCAN
+                </button>
+                <input type="hidden" id="login-biometric-sig">
+              </div>
+
+              <button type="submit" class="submit-auth-btn disabled-state" id="login-submit-btn" disabled>
+                DECRYPT VAULT CORE
+              </button>
+            </form>
+          </div>
+
+          <!-- REGISTER VIEW -->
+          <div id="register-form-view" class="auth-form-view">
+            <h2 class="section-title">IDENTITY PROFILING MATRIX</h2>
+            <p class="section-desc">Synthesize a new quantum operator credential block.</p>
+            
+            <form id="register-form">
+              <div class="input-group">
+                <label for="register-username">SYSTEM CODENAME</label>
+                <div class="input-wrapper">
+                  <input type="text" id="register-username" placeholder="e.g. omega_operator" required autocomplete="username">
+                  <span class="input-decor"></span>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label for="register-email">SECURE ROUTING EMAIL</label>
+                <div class="input-wrapper">
+                  <input type="email" id="register-email" placeholder="operator@omega.vault" required autocomplete="email">
+                  <span class="input-decor"></span>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label for="register-password">MASTER HASH PASS CODE</label>
+                <div class="input-wrapper">
+                  <input type="password" id="register-password" placeholder="Create robust password" required autocomplete="new-password">
+                  <span class="input-decor"></span>
+                </div>
+              </div>
+
+              <!-- Interactive Scanner Widget -->
+              <div class="biometric-trigger-container">
+                <label>RETINAL / DNA IDENTITY ENCODER</label>
+                <div class="scanner-widget-box" id="scanner-visuals">
+                  <div class="scanner-circle">
+                    <div class="scanner-sweep"></div>
+                    <div class="scanner-core"></div>
+                  </div>
+                  <div class="scanner-metrics">
+                    <p>STATUS: <span id="scanner-status-text" class="status-warning">AWAITING TRIGGER</span></p>
+                    <p>ACCURACY: <span id="scanner-accuracy-val">0.00%</span></p>
+                    <p>SIGNATURE: <span id="scanner-hash-val" class="font-mono">NONE</span></p>
+                  </div>
+                </div>
+                <button type="button" class="scan-trigger-btn magenta-btn" id="register-scan-btn">
+                  ENGAGE RETINA SCANNER
+                </button>
+                <input type="hidden" id="register-biometric-sig" required>
+              </div>
+
+              <button type="submit" class="submit-auth-btn disabled-state" id="register-submit-btn" disabled>
+                INITIALIZE CORE MEMORY
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: COMMAND CENTER WIDGETS & TERMINAL -->
+      <section class="dashboard-card glass-panel relative-box" id="dashboard-panel-container">
+        
+        <!-- LOCKED DASHBOARD SCREEN COVER -->
+        <div class="dashboard-lock-overlay" id="dashboard-lock">
+          <div class="lock-shield-icon">
+            <svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#FF2E9A" stroke-width="1.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <rect x="9" y="11" width="6" height="5" rx="1" stroke="#FF2E9A" stroke-width="1.5"/>
+              <path d="M12 11V9a2 2 0 10-4 0v2"/>
+            </svg>
+          </div>
+          <h3 class="lock-title">VAULT INFRASTRUCTURE DECRYPT LOCKED</h3>
+          <p class="lock-subtitle">Access Restricted. Establish a high-clearance JWT session connection from the console to load real-time status matrix arrays.</p>
+          <div class="lock-status-badge">CLEARANCE KEY REQUIRED</div>
+        </div>
+
+        <!-- UNLOCKED DASHBOARD VIEW -->
+        <div class="dashboard-unlocked-content" id="dashboard-unlocked">
+          
+          <!-- TOP ROW: LIVE NETWORK STATS -->
+          <div class="dashboard-header-row">
+            <h2 class="dashboard-title">SECURITY INTEL COMMAND</h2>
+            <div class="operator-profile-card" id="operator-info-header">
+              <span class="operator-avatar"></span>
+              <div>
+                <p class="operator-name" id="operator-name-disp">OPERATOR</p>
+                <p class="operator-clearance" id="operator-clearance-disp">Level 1 - Operator</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CORE HARDWARE & CRYPTO SYSTEM METRICS -->
+          <div class="metrics-grid">
+            <div class="metric-widget glass-inner">
+              <p class="metric-label">CPU CORE COHERENCE</p>
+              <div class="metric-row">
+                <span class="metric-value font-mono" id="metric-cpu">0.00%</span>
+                <span class="metric-indicator pulse-dot status-ok"></span>
+              </div>
+              <div class="chart-canvas-box">
+                <canvas id="cpu-load-canvas" height="40"></canvas>
+              </div>
+            </div>
+
+            <div class="metric-widget glass-inner">
+              <p class="metric-label">CRYPTOGRAPHIC NODE MEMORY</p>
+              <div class="metric-row">
+                <span class="metric-value font-mono" id="metric-memory">0.00%</span>
+                <span class="metric-indicator pulse-dot status-ok"></span>
+              </div>
+              <div class="chart-canvas-box">
+                <canvas id="memory-load-canvas" height="40"></canvas>
+              </div>
+            </div>
+
+            <div class="metric-widget glass-inner">
+              <p class="metric-label">ACTIVE QUANTUM CORES</p>
+              <div class="metric-row">
+                <span class="metric-value font-mono" id="metric-nodes">00</span>
+                <span class="metric-indicator pulse-dot status-accent"></span>
+              </div>
+              <p class="metric-subtext">Distributed network arrays locked.</p>
+            </div>
+
+            <div class="metric-widget glass-inner">
+              <p class="metric-label">BLOCKED THREAT INTRUSIONS</p>
+              <div class="metric-row">
+                <span class="metric-value font-mono status-warn" id="metric-threats">0</span>
+                <span class="metric-indicator pulse-dot status-danger"></span>
+              </div>
+              <p class="metric-subtext" id="threats-rate-text">Intrusion vectors actively filtered.</p>
+            </div>
+          </div>
+
+          <!-- THREAT INTRUSION MONITOR & TRIGGER SIMULATOR -->
+          <div class="dashboard-widget-row">
+            <div class="widget-column glass-inner">
+              <div class="widget-header">
+                <h3>THREAT DETECTOR LOG STREAM</h3>
+                <button type="button" class="threat-sim-btn" id="simulate-breach-btn">
+                  SIMULATE PROBE
+                </button>
+              </div>
+              <div class="threat-log-container" id="threat-logs-feed">
+                <!-- Threat logs will append dynamically -->
+              </div>
+            </div>
+
+            <!-- AUTH MATRIX: USER STATES -->
+            <div class="widget-column glass-inner">
+              <div class="widget-header">
+                <h3>SESSION INTEGRITY MATRIX</h3>
+              </div>
+              <div class="session-matrix-list" id="session-matrix-display">
+                <div class="session-stat-row">
+                  <span>IDENTITY TRACE:</span>
+                  <span class="font-mono text-cyan" id="matrix-username">N/A</span>
+                </div>
+                <div class="session-stat-row">
+                  <span>CLEARANCE ID:</span>
+                  <span class="font-mono text-magenta" id="matrix-clearance">N/A</span>
+                </div>
+                <div class="session-stat-row">
+                  <span>CRYPTOGRAPHIC CERT:</span>
+                  <span class="font-mono text-silver text-truncate" id="matrix-token-hash">N/A</span>
+                </div>
+                <div class="session-stat-row">
+                  <span>ACCESS TELEMETRY:</span>
+                  <span class="font-mono text-cyan" id="matrix-ip">127.0.0.1</span>
+                </div>
+                <div class="session-stat-row">
+                  <span>LAST NODE LOG:</span>
+                  <span class="font-mono text-silver" id="matrix-timestamp">N/A</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECURE VAULT CODES DECRYPTION TERMINAL -->
+          <div class="secure-terminal-widget glass-inner">
+            <div class="terminal-header">
+              <div class="term-status-badge">CRYPTOGRAPHIC CODES RETRIEVAL SYSTEM</div>
+              <div class="decryption-node-controls">
+                <button class="decrypt-action-btn" id="btn-decrypt-blueprint">
+                  NEURAL COMPONENT
+                </button>
+                <button class="decrypt-action-btn" id="btn-decrypt-satellite">
+                  SATELLITE ARRAY
+                </button>
+                <button class="decrypt-action-btn" id="btn-decrypt-ledger">
+                  LEDGER NODE
+                </button>
+              </div>
+            </div>
+            <div class="terminal-body" id="vault-decryption-feed">
+              <p class="terminal-line">[SYSTEM] Terminal initialized. Load decrypted database codes by selecting sectors above.</p>
+            </div>
+          </div>
+
+          <!-- DISCONNECT ACTION -->
+          <div class="dashboard-footer-actions">
+            <p class="system-coherence-rating">SYSTEM INTEGRITY INDEX: 99.998%</p>
+            <button type="button" class="logout-btn" id="system-logout-btn">
+              FLUSH SESSION KEY & EXIT
+            </button>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="vault-footer">
+    <p>© 2026 OMEGA VAULT SECURE DECENTRALIZED DATA STORAGE NETWORKS. PROPRIETARY SYSTEM INTERFACE.</p>
+  </footer>
+
+  <!-- Notification Popup Toast -->
+  <div class="security-notification" id="system-notification">
+    <div class="notif-bar" id="notif-border"></div>
+    <div class="notif-content">
+      <h4 id="notif-title">SYSTEM PROTOCOL UPDATE</h4>
+      <p id="notif-message">Infrastructure core telemetry loaded.</p>
+    </div>
+  </div>
+
+  <!-- Primary App JavaScript Controllers -->
+  <script src="js/app.js"></script>
+</body>
+</html>
